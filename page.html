@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliation Level Check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163536;background:#f6f7f3;font:16px/1.48 system-ui,sans-serif}
+header{background:#123d3b;color:white}main,nav{max-width:1160px;margin:auto;padding:0 32px}
+nav,.line,.actions,.name{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,.line{justify-content:space-between}nav{padding-block:17px;font-weight:650}
+svg{width:30px}button,.button,select{cursor:pointer;font:inherit;font-weight:600;background:white;color:#184944;padding:10px 17px;border-radius:8px;border:1px solid #bacbc5}
+button:hover,select:hover{background:#e8f3ee}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ca6726;outline-offset:3px}
+#lang{padding:5px 12px;color:white;background:transparent;border-color:#789995}
+#load{background:#11645d;color:white;border:1px solid #11645d}#load:hover{background:#154944}
+#clear{border:none;background:none;text-decoration:underline}
+section{padding:32px 0 24px}h1,h2,h3,p{margin:0}h1{font:normal clamp(31px,4vw,47px)/1.14 Georgia,serif;letter-spacing:-.7px;max-width:950px}
+p{margin:12px 0;color:#455e5d;max-width:870px}.actions{margin-top:20px}small,.small{font-size:14px;color:#516865}
+.tag{color:#26736c;letter-spacing:1.55px;font-weight:700;font-size:12px;text-transform:uppercase;margin-bottom:12px}
+#notice{background:#fff2db;color:#744204;padding:12px;margin:12px 0;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:25px}
+.grid>div,article,.box{background:#fff;border:1px solid #d6dfda;border-radius:12px;padding:17px 20px}
+.grid strong{display:block;font:normal 32px Georgia;margin-bottom:6px}
+h2{font-size:21px}h3{font-size:18px;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}
+article{margin-top:12px;border-left:4px solid #20847a}article.review{border-left-color:#d58b39}
+article .line{align-items:flex-start;flex-wrap:nowrap}article .line>div{min-width:0}
+.pill{display:inline-block;font-size:14px;font-weight:650;color:#0c6158;background:#dff4e9;padding:5px 11px;border-radius:16px;flex-shrink:0}
+.amber{color:#784407;background:#fff0d6}summary{cursor:pointer;color:#19635e;font-weight:600}
+details{margin-top:12px}article details{border-top:1px solid #e1e9e4;padding-top:10px}
+article p{margin:6px 0;overflow-wrap:anywhere}code{white-space:pre-wrap;overflow-wrap:anywhere}
+#results{padding-top:0}footer{margin:32px 0 48px;padding-top:16px;border-top:1px solid #cddbd6}
+dialog{max-width:min(500px,92vw);border:1px solid #cad7d2;border-radius:14px;padding:26px;color:inherit}dialog::backdrop{background:#0d28297a}
+[hidden]{display:none!important}button:disabled{opacity:.5;cursor:default}
+@media(max-width:700px){main,nav{padding-inline:16px}.grid{grid-template-columns:1fr 1fr}.grid>div,article{padding:12px}.name{font-size:14px;gap:5px}article .line{flex-direction:column}select{max-width:100%}}
+</style>
+<header><nav><span class="name"><svg viewBox="0 0 32 32" fill="none" stroke="#a9e3ca" stroke-width="2.5"><rect x="3" y="3" width="12" height="9" rx="2"/><path d="M9 12v11h7m1-1 4 4 8-10"/></svg>Affiliation Level Check</span><button id="lang"></button></nav></header>
+<main>
+<section>
+<div class="tag" id="tag"></div><h1 id="title"></h1><p id="lead"></p>
+<div class="actions"><button id="load"></button><button id="demo"></button><button id="clear" hidden></button></div>
+<input hidden id="file" type="file" accept=".csv,text/csv">
+<details class="box" id="help"><summary id="how"></summary><p id="spec"></p><code>record_id,affiliation,ror_id
+demo-38,"4Univ Autònoma de Barcelona, Cerdanyola del Vallès, Spain",https://ror.org/052g8jq94</code><p id="limits"></p></details>
+<div id="notice" hidden role="alert"></div>
+</section>
+<section id="results" hidden>
+<div class="grid" id="counts" aria-live="polite"></div>
+<div class="line"><h2 id="heading"></h2><select id="filter"></select></div>
+<div id="list"></div>
+<div class="actions"><button id="prev">←</button><span id="page"></span><button id="next">→</button></div>
+<div class="actions"><button id="json"></button><button id="csv"></button></div><p class="small" id="export"></p>
+</section>
+<footer class="small" id="foot"></footer>
+</main>
+<dialog id="confirm"><h2 id="prompt"></h2><p id="privacy"></p><div class="actions"><button id="yes"></button><button id="no"></button></div></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>__SCRIPT__</script></html>
