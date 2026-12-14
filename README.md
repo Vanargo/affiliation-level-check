@@ -1,34 +1,35 @@
 # Affiliation Level Check
 
-[Русский](README.ru.md) · [Data audit](docs/data.md) · [Evaluation protocol](docs/experiment-protocol.md) · [Fixed split](docs/split.csv)
+[Русский](README.ru.md) · [Download the offline tool](https://github.com/Vanargo/affiliation-level-check/releases/download/v1.0.0/affiliation-level-check.html) · [Sample CSV](examples/sample.csv) · [Reproduce the study](docs/reproduce.md)
 
-A university ID can be correct while leaving a department unidentified. Given an affiliation from a paper and one **already verified** Research Organization Registry (ROR) ID, can a model tell which level that ID represents?
+A librarian preparing a departmental report sees “Biology Department, University of Ghent, Ghent, Belgium”. The verified [ROR](https://ror.org/) ID identifies Ghent University. Counting this paper for a department still requires a closer look. [AffRoDB 1.0, record 127](https://zenodo.org/records/15322098).
 
-**Design stage · 14 December 2026.** The source files and the evaluation split have been checked. The classifier, browser tool and performance results are pending.
+This offline research tool estimates whether one **previously verified organization ID** represents the most specific organization named in an affiliation (**Exact**) or a parent (**Parent**). It cannot verify the ID, supply a missing department or automatically assign papers to units. The categories follow [Kallipoliti et al., Table 1](https://arxiv.org/pdf/2505.07577#page=9).
 
-## What the distinction looks like
+## Try it
 
-These are source annotations from the development set. The registry name may differ from the wording in the paper.
+1. Download the [single HTML file](https://github.com/Vanargo/affiliation-level-check/releases/download/v1.0.0/affiliation-level-check.html) and open it locally in Chrome. No server, account or installation needed. The source template `page.html` requires a build.
+2. Select **Open example** to compare predictions with expert labels from [AffRoDB, records 38 and 127](https://zenodo.org/records/15322098). Both records were used in development.
+3. Choose a UTF-8 CSV with the header `record_id,affiliation,ror_id` as in the [sample](examples/sample.csv). Use unique record IDs and one full ROR URL per row. Limits are 5 MiB, 10,000 rows and 4,096 Unicode characters per field.
+4. Select **Needs review** and expand individual decisions. Check all consequential decisions manually. The filter has not been validated as an error detector.
+5. Save a full JSON report containing your input or a [CSV with row numbers](examples/review.csv). Clear removes the page's working data. Downloaded reports remain on disk.
 
-| Affiliation as printed | ROR name | Expert label |
-|---|---|---|
-| 4Univ Autònoma de Barcelona, Cerdanyola del Vallès, Spain | Autonomous University of Barcelona | Exact |
-| Biology Department, University of Ghent, Ghent, Belgium | Ghent University | Ancestor |
+![Two example affiliations in the English version](docs/preview.png)
 
-Sources: [AffRoDB 1.0](https://zenodo.org/records/15322098), lines 38 and 127, joined to [ROR 1.40](https://zenodo.org/records/10482057) by ID. The initial “4” occurs in the source.
+## What the experiment found
 
-## What a research librarian could do
+On 366 held-out records, M1 agreed with the expert labels in **345 cases (94.26%)**. It called 17 parent links exact and four exact links parent. Of its 102 exact predictions, 85 were correct. A departmental list still needs review.
 
-Open an offline page, select a table of previously linked affiliations and inspect the records that may have lost detail. The planned report will preserve the original text, registry name, predicted level and reasons for review. An ancestor link may be sufficient for university counts. A departmental report needs more information. The tool will neither identify the missing department nor validate the supplied link.
+The [predefined primary measure](docs/experiment-protocol.md) gives equal weight to identifying each category. M1 scored **94.68%** versus **89.31%** for the strongest of three simple rules. The gain was **5.37 percentage points**, with a 95% resampling interval of **2.64 to 7.87** across linked groups. The lower endpoint falls below the three-point target. The study cannot establish that the gain is at least three points.
 
-## How to check the claim
+![Balanced accuracy for six methods](results/comparison.svg)
 
-Of 1,374 source rows, 1,285 have a single final ID. We reserved 366 for evaluation, keeping shared organizations, publications and normalized strings together. The main comparison will give equal weight to correct recognition of each level. It will compare a text model using the registry name against a constant answer, a vocabulary rule and a name comparison. The protocol also tests what the registry name adds beyond the text alone.
+[Report in Russian](docs/report.md) · [Row-level results](results/paired.csv) · [All scores](results/metrics.json) · [Test record and commands](docs/reproduce.md)
 
-The [data audit](docs/data.md) lists file hashes, counts and split reconstruction steps. The [test plan](docs/verification-plan.md) separates reproducing scores from trying the tool. A third party has yet to reproduce any project result.
+The experiment used records with one final ID from [AffRoDB 1.0](https://zenodo.org/records/15322098) and names from [ROR 1.40, January 2024](https://zenodo.org/records/10482057). It does not measure performance on new registry versions, incorrect IDs, arbitrary languages or a live library workflow. The clean repeat was internal.
 
-## Design documents
+## Project files
 
-The technical documents are in Russian. [Scope and milestones](docs/project-plan.md) · [Related work](docs/evidence-review.md) · [Models](docs/methodology.md) · [Local processing](docs/architecture.md).
+[Study plan](docs/project-plan.md) · [Related work](docs/evidence-review.md) · [Data audit](docs/data.md) · [Fixed split](docs/split.csv) · [Methods](docs/methodology.md) · [Design](docs/architecture.md) · [Test plan](docs/verification-plan.md)
 
-Source data are available under CC0 from [AffRoDB](https://zenodo.org/records/15322098) and [ROR](https://ror.readme.io/docs/data-dump). The split is derived from these releases. The original archives are distributed by their providers.
+Code is licensed under [MIT](LICENSE). The [AffRoDB release](https://zenodo.org/records/15322098) and [ROR data](https://ror.readme.io/docs/data-dump) are CC0. The HTML embeds ROR names, learned parameters, character fragments and two examples. The original archives are distributed by their providers.
